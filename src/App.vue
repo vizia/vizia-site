@@ -11,12 +11,12 @@ import IconLinux from './ui/IconLinux.vue'
 import AnimatedLogo from './ui/AnimatedLogo.vue'
 import Logo from './ui/Logo.vue'
 
-// Stats from the GitHub API (vizia/vizia), fetched 2026-08-18.
+// GitHub stats fetched 2026-08-18; crate version from crates.io.
 const stats = [
   { value: '2,280', label: 'GitHub stars', star: true },
   { value: '45', label: 'contributors', star: false },
   { value: '111', label: 'forks', star: false },
-  { value: 'v0.4.0', label: 'latest release', star: false },
+  { value: 'v0.5.0', label: 'latest crate', star: false },
 ]
 
 const features = [

@@ -15,10 +15,10 @@ npm run preview   # prévisualiser le build
 
 ## Contenu
 
-- Hero avec stats GitHub (étoiles, contributeurs, forks, version)
+- Hero avec stats GitHub (étoiles, contributeurs, forks) et version crates.io
 - Capture d'écran de la widget gallery
 - Grille de fonctionnalités
 - Exemple de code (counter)
-- CTA : livre, GitHub, Discord, `cargo add vizia`
+- CTA : livre, GitHub, Discord, `cargo add vizia@0.5`
 
-Les stats et liens sont à jour au 18 août 2026 (GitHub API).
+Les stats GitHub sont à jour au 18 août 2026.
