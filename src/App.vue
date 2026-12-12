@@ -192,22 +192,42 @@ const features = [
           <div class="code-head">counter.rs · the classic counter example</div>
           <pre><code><span class="k">use</span> vizia::prelude::*;
 
-<span class="k">fn</span> <span class="t">main</span>() {
-    Application::new(|cx| {
-        <span class="k">let</span> count = Signal::new(0);
+<span class="k">pub struct</span> AppData {
+    count: Signal&lt;i32&gt;,
+}
 
-        HStack::new(cx, |cx| {
-            Button::new(cx, |cx| Label::new(cx, <span class="s">"Increment"</span>))
-                .on_press(|cx| cx.emit(AppEvent::Increment));
-            Label::new(cx, count)
-                .width(Pixels(50.0));
+<span class="k">pub enum</span> AppEvent {
+    Increment,
+}
+
+<span class="k">impl</span> Model <span class="k">for</span> AppData {
+    <span class="k">fn</span> <span class="t">event</span>(&amp;<span class="k">mut self</span>, _: &amp;<span class="k">mut</span> EventContext, event: &amp;<span class="k">mut</span> Event) {
+        event.map(|app_event, _| <span class="k">match</span> app_event {
+            AppEvent::Increment =&gt; <span class="k">self</span>.count.update(|count| *count += 1),
+        });
+    }
+}
+
+<span class="k">fn</span> <span class="t">main</span>() -&gt; Result&lt;(), ApplicationError&gt; {
+    Application::new(|cx| {
+        Window::new(cx, |cx| {
+            <span class="k">let</span> count = Signal::new(0);
+            AppData { count }.build(cx);
+
+            HStack::new(cx, |cx| {
+                Button::new(cx, |cx| Label::new(cx, <span class="s">"Increment"</span>))
+                    .on_press(|cx| cx.emit(AppEvent::Increment));
+                Label::new(cx, count).width(Pixels(50.0)).live(Live::Polite);
+            })
+            .height(Stretch(1.0))
+            .alignment(Alignment::Center)
+            .gap(Pixels(50.0));
         })
-        .alignment(Alignment::Center)
-        .horizontal_gap(Pixels(50.0));
+        .title(<span class="s">"Counter"</span>)
+        .inner_size((400, 100));
     })
-    .title(<span class="s">"Counter"</span>)
-    .inner_size((400, 100))
-    .run();</code></pre>
+    .run()
+}</code></pre>
         </figure>
         <div class="code-side">
           <h3>State in, UI out</h3>
