@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Code2, Zap, Monitor, Palette, Sparkles, LayoutGrid, Cpu, Accessibility, AudioWaveform, ArrowRight, BookOpen, FileText } from 'lucide-vue-next'
+import { Code2, Zap, Monitor, Palette, Sparkles, LayoutGrid, Cpu, Accessibility, AudioWaveform, BookOpen, FileText } from 'lucide-vue-next'
 import Button from './ui/Button.vue'
 import ButtonGroup from './ui/ButtonGroup.vue'
 import ThemeToggle from './ui/ThemeToggle.vue'
@@ -68,22 +68,6 @@ const features = [
   },
 ]
 
-const showcase = [
-  {
-    name: 'Audia',
-    desc: 'A Spotify client written in Rust using the Vizia GUI library.',
-    img: 'https://raw.githubusercontent.com/vizia/audia/main/Screenshot2.png',
-    url: 'https://github.com/vizia/audia',
-    badges: ['Community app'],
-  },
-  {
-    name: 'Sample Browser',
-    desc: 'An audio sample browser application, exploring browsing, preview and tagging.',
-    img: 'https://raw.githubusercontent.com/vizia/vizia-sample-browser/main/screenshot.png',
-    url: 'https://github.com/vizia/vizia-sample-browser',
-    badges: ['Community app'],
-  },
-]
 </script>
 
 <template>
@@ -233,76 +217,6 @@ const showcase = [
       </div>
     </section>
 
-    <!-- SHOWCASE -->
-    <section class="section showcase">
-      <div class="container">
-        <div class="section-head">
-          <h2>Built with Vizia</h2>
-          <p>From audio tools to full apps: here's what the community is making.</p>
-        </div>
-        <div class="showcase-grid">
-          <a
-            v-for="c in showcase"
-            :key="c.name"
-            class="show-card"
-            :href="c.url"
-            target="_blank"
-            rel="noopener"
-          >
-            <img class="shot" :src="c.img" :alt="c.name + ' screenshot'" loading="lazy" />
-            <div class="body">
-              <h3>{{ c.name }}</h3>
-              <p>{{ c.desc }}</p>
-              <span class="badges"><span class="badge" v-for="b in c.badges" :key="b">{{ b }}</span></span>
-              <span class="link">View on GitHub <ArrowRight :size="14" class="link-arrow" /></span>
-            </div>
-          </a>
-
-          <div class="show-card">
-            <svg class="shot" viewBox="0 0 320 180" role="img" aria-label="Audio plugin UI mockup">
-              <rect width="320" height="180" fill="#10131c" />
-              <rect x="0" y="0" width="320" height="34" fill="#161a26" />
-              <circle cx="16" cy="17" r="4" fill="#3a4257" />
-              <circle cx="30" cy="17" r="4" fill="#3a4257" />
-              <circle cx="44" cy="17" r="4" fill="#3a4257" />
-              <text x="160" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#67708a">GAIN · VST3</text>
-              <g transform="translate(55 90)">
-                <circle r="26" fill="#1a1f2e" stroke="#303a52" stroke-width="1.5" />
-                <circle r="16" fill="none" stroke="#4da3e8" stroke-width="2" opacity="0.7" />
-                <line x1="0" y1="0" x2="0" y2="-22" stroke="#74bdf5" stroke-width="2.5" stroke-linecap="round" />
-                <circle r="3.5" fill="#74bdf5" />
-              </g>
-              <g transform="translate(135 90)">
-                <circle r="26" fill="#1a1f2e" stroke="#303a52" stroke-width="1.5" />
-                <circle r="16" fill="none" stroke="#4da3e8" stroke-width="2" opacity="0.35" />
-                <line x1="0" y1="0" x2="15" y2="-16" stroke="#74bdf5" stroke-width="2.5" stroke-linecap="round" />
-                <circle r="3.5" fill="#74bdf5" />
-              </g>
-              <g transform="translate(215 90)">
-                <circle r="26" fill="#1a1f2e" stroke="#303a52" stroke-width="1.5" />
-                <circle r="16" fill="none" stroke="#4da3e8" stroke-width="2" opacity="0.7" />
-                <line x1="0" y1="0" x2="8" y2="20" stroke="#74bdf5" stroke-width="2.5" stroke-linecap="round" />
-                <circle r="3.5" fill="#74bdf5" />
-              </g>
-              <rect x="40" y="140" width="240" height="4" rx="2" fill="#232a3b" />
-              <rect x="110" y="136" width="8" height="12" rx="2" fill="#4da3e8" />
-            </svg>
-            <div class="body">
-              <h3>Audio plugin GUIs</h3>
-              <p>
-                Vizia's baseview backend powers plugin interfaces for nih-plug and truce,
-                knobs, pads and meters running right inside your DAW.
-              </p>
-              <span class="badges"><span class="badge">Plugin</span><span class="badge">baseview</span></span>
-              <a class="link" href="https://github.com/vizia/vizia-plug" target="_blank" rel="noopener">
-                vizia-plug <ArrowRight :size="14" class="link-arrow" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CTA -->
     <section class="section cta">
       <div class="container">
@@ -339,7 +253,7 @@ const showcase = [
         <li><a href="https://crates.io/crates/vizia">crates.io</a></li>
         <li><a href="https://discord.gg/aNkTPsRm2w">Discord</a></li>
       </ul>
-      <div class="footer-note">MIT License · Logo by Lunae Somnia · Community screenshots from the vizia org on GitHub</div>
+      <div class="footer-note">MIT License · Logo by Lunae Somnia</div>
     </div>
   </footer>
 </template>

@@ -19,7 +19,6 @@ npm run preview   # prévisualiser le build
 - Capture d'écran de la widget gallery
 - Grille de fonctionnalités
 - Exemple de code (counter)
-- Showcase communautaire (audia, sample browser, plugins audio)
 - CTA : livre, GitHub, Discord, `cargo add vizia`
 
-Les stats et liens sont à jour au 18 août 2026 (GitHub API). Les captures du showcase sont hotlinkées depuis les repos GitHub du projet.
+Les stats et liens sont à jour au 18 août 2026 (GitHub API).
