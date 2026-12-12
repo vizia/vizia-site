@@ -48,7 +48,7 @@ const features = [
   },
   {
     icon: LayoutGrid,
-    title: '25+ built-in views',
+    title: '50+ built-in views',
     text: 'Buttons, lists, tables, trees, textboxes and more, plus 4,250+ SVG icons from Tabler Icons.',
   },
   {
